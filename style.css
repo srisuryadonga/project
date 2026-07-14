@@ -1,0 +1,1200 @@
+/* ==========================================================================
+   DESIGN SYSTEM & THEME CONFIGURATION
+   ========================================================================== */
+
+:root {
+    /* Fonts */
+    --font-ui: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* Layout */
+    --header-height: 70px;
+    --sidebar-width: 480px;
+    --border-radius-lg: 16px;
+    --border-radius-md: 10px;
+    --border-radius-sm: 6px;
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-fast: all 0.15s ease;
+}
+
+/* Cosmic Dark Theme Variables */
+.dark-theme {
+    --bg-app: linear-gradient(135deg, #0a0816 0%, #110e2e 50%, #04030a 100%);
+    --bg-card: rgba(15, 12, 38, 0.55);
+    --bg-card-hover: rgba(25, 20, 58, 0.7);
+    --border-color: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(99, 102, 241, 0.35);
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-color: #6366f1; /* Deep Indigo */
+    --accent-glow: rgba(99, 102, 241, 0.4);
+    --accent-teal: #06b6d4; /* Teal Accent */
+    --accent-teal-glow: rgba(6, 182, 212, 0.3);
+    --accent-success: #10b981;
+    --accent-danger: #ef4444;
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    
+    /* Document Preview (In-App Style matching Dark Theme vibe but print style handles paper output) */
+    --resume-bg: #ffffff;
+    --resume-text-color: #1f2937;
+    --resume-accent: #312e81;
+    --resume-border: #e5e7eb;
+}
+
+/* Professional Studio Light Theme Variables */
+.light-theme {
+    --bg-app: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    --bg-card: rgba(255, 255, 255, 0.75);
+    --bg-card-hover: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(0, 0, 0, 0.08);
+    --border-hover: rgba(79, 70, 229, 0.25);
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --accent-color: #4f46e5;
+    --accent-glow: rgba(79, 70, 229, 0.25);
+    --accent-teal: #0d9488;
+    --accent-teal-glow: rgba(13, 148, 136, 0.2);
+    --accent-success: #059669;
+    --accent-danger: #dc2626;
+    --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+
+    --resume-bg: #ffffff;
+    --resume-text-color: #1f2937;
+    --resume-accent: #1e3a8a;
+    --resume-border: #e5e7eb;
+}
+
+/* ==========================================================================
+   RESET & SYSTEM BASICS
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-ui);
+    background: var(--bg-app);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.5s ease, color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+.light-theme ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+/* ==========================================================================
+   COSMIC DARK DECORATION (STARFIELD)
+   ========================================================================== */
+
+.starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.dark-theme .starfield {
+    opacity: 0.45;
+    background-image: 
+        radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 10px, #e2e8f0, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 150px 140px, #818cf8, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 200px 50px, #a5f3fc, rgba(0,0,0,0));
+    background-size: 260px 260px;
+    animation: starsShift 120s linear infinite;
+}
+
+@keyframes starsShift {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 500px; }
+}
+
+/* ==========================================================================
+   LAYOUT STRUCTURE
+   ========================================================================== */
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 16px;
+    gap: 16px;
+}
+
+.app-header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 0 24px;
+    box-shadow: var(--card-shadow);
+    z-index: 100;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 24px;
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 8px var(--accent-glow));
+    animation: pulseGlow 3s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { filter: drop-shadow(0 0 2px var(--accent-glow)); }
+    100% { filter: drop-shadow(0 0 10px var(--accent-teal-glow)); }
+}
+
+.logo-text h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.logo-text span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.control-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.physics-controls, .system-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border-color);
+}
+
+.app-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    gap: 16px;
+    min-height: 0; /* Important for nested scrolls */
+}
+
+/* Glassmorphism Cards */
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   BUTTONS & INPUT UI ELEMENTS
+   ========================================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--border-radius-md);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: var(--transition-fast);
+    outline: none;
+    user-select: none;
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+.light-theme .btn-icon {
+    background: rgba(0, 0, 0, 0.03);
+}
+.btn-icon:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-color), #4f46e5);
+    color: white;
+    box-shadow: 0 4px 14px var(--accent-glow);
+}
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+.light-theme .btn-secondary {
+    background: rgba(0, 0, 0, 0.04);
+}
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--border-hover);
+}
+.light-theme .btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--accent-success), #059669);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+.btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+.btn-outline:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.btn-danger-outline {
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: var(--accent-danger);
+    padding: 6px 10px;
+    border-radius: var(--border-radius-sm);
+    font-size: 12px;
+}
+.btn-danger-outline:hover {
+    background: var(--accent-danger);
+    color: white;
+    border-color: var(--accent-danger);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: var(--border-radius-sm);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Form inputs styling */
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+select,
+textarea {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 10px 14px;
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    font-size: 13.5px;
+    transition: var(--transition-fast);
+    outline: none;
+}
+.light-theme input[type="text"],
+.light-theme input[type="email"],
+.light-theme input[type="url"],
+.light-theme select,
+.light-theme textarea {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    background: rgba(0, 0, 0, 0.3);
+}
+.light-theme input:focus, .light-theme select:focus, .light-theme textarea:focus {
+    background: #ffffff;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* ==========================================================================
+   SIDEBAR EDITOR
+   ========================================================================== */
+
+.sidebar-editor {
+    display: flex;
+    flex-direction: row;
+}
+
+.sidebar-tabs {
+    width: 60px;
+    background: rgba(0, 0, 0, 0.15);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    gap: 16px;
+}
+.light-theme .sidebar-tabs {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.tab-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--border-radius-md);
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.tab-btn:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05);
+}
+.light-theme .tab-btn:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.tab-btn.active {
+    color: white;
+    background: var(--accent-color);
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.tab-content-container {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.tab-content {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+.tab-content h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-header-row h3 {
+    margin-bottom: 0;
+}
+
+/* Dynamic entries styling */
+.repeater-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.repeater-card {
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 16px;
+    position: relative;
+    transition: var(--transition-fast);
+}
+.light-theme .repeater-card {
+    background: rgba(0, 0, 0, 0.02);
+}
+.repeater-card:hover {
+    border-color: var(--border-hover);
+}
+
+.repeater-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.repeater-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Skills management styling */
+.skill-input-bar {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 320px;
+}
+
+.skill-input-bar input {
+    flex: 1;
+}
+
+.skills-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.skill-badge {
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+.skill-badge:hover {
+    background: rgba(99, 102, 241, 0.22);
+}
+.skill-badge i {
+    cursor: pointer;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+.skill-badge i:hover {
+    color: var(--accent-danger);
+}
+
+/* Raw JSON Code Editor panel */
+.tab-instructions {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.json-textarea-wrapper {
+    flex: 1;
+    min-height: 250px;
+    position: relative;
+    margin-bottom: 12px;
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.code-editor {
+    width: 100%;
+    height: 100%;
+    font-family: 'Courier Prime', 'Fira Code', Consolas, monospace;
+    font-size: 12px;
+    background: #06040c !important;
+    color: #00f2fe;
+    padding: 14px;
+    line-height: 1.6;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    resize: none;
+}
+.light-theme .code-editor {
+    background: #0f172a !important; /* Keep it dark code editor look for contrast */
+}
+
+.json-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.error-message {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-sm);
+    font-size: 12px;
+    margin-top: 10px;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   RESUME VIEW & WORKSPACE CANVAS
+   ========================================================================== */
+
+.preview-container {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    overflow: hidden;
+}
+
+/* Canvas background glow effects in Cosmic Dark */
+.dark-theme .preview-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.preview-header {
+    height: 50px;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.08);
+    z-index: 10;
+    position: relative;
+}
+
+.preview-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-success);
+    box-shadow: 0 0 8px var(--accent-success);
+    animation: activePulse 2s infinite;
+}
+
+@keyframes activePulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.template-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.template-selector select {
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: var(--border-radius-sm);
+}
+
+/* The Paper Sheet container hosting the resume elements */
+.resume-paper {
+    flex: 1;
+    margin: 24px auto;
+    width: 100%;
+    max-width: 790px; /* A4 Ratio bounds */
+    min-height: 800px;
+    background: var(--resume-bg);
+    color: var(--resume-text-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    padding: 40px;
+    overflow-y: auto;
+    position: relative;
+    z-index: 5;
+    transition: transform 0.5s ease;
+}
+
+/* Physics Active Simulation Container styles */
+.preview-container.physics-active {
+    background: radial-gradient(circle at center, #0c081f 0%, #030206 100%) !important;
+}
+
+.preview-container.physics-active::before {
+    display: none;
+}
+
+.preview-container.physics-active .resume-paper {
+    display: block !important; /* Override grid systems to reference paper top-left origin directly */
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    pointer-events: none; /* Let clicks pass to physics bodies */
+}
+
+/* ==========================================================================
+   RESUME TEMPLATE LAYOUT STYLES
+   ========================================================================== */
+
+/* Modern Minimalist (Default Flow - Single Column) */
+.layout-modern {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Executive Centered Layout Style */
+.layout-executive {
+    display: flex;
+    flex-direction: column;
+}
+.layout-executive .res-header {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    border-bottom: 2px solid var(--resume-accent) !important;
+}
+.layout-executive .res-header-main {
+    text-align: center !important;
+    margin-bottom: 8px;
+}
+.layout-executive .res-header-contact {
+    flex-direction: row !important;
+    justify-content: center !important;
+    flex-wrap: wrap;
+    gap: 16px !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+.layout-executive .section-title {
+    text-align: center !important;
+    border-bottom: none !important;
+    margin-bottom: 14px !important;
+}
+.layout-executive .section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 1.5px;
+    background: var(--resume-accent);
+    margin: 6px auto 0 auto;
+}
+
+/* Split Columns Layout Style (Dual-Column Tech Grid) */
+.layout-split {
+    display: grid !important;
+    grid-template-columns: 240px 1fr !important;
+    column-gap: 28px !important;
+    row-gap: 16px !important;
+}
+.layout-split #res-sec-header {
+    grid-column: 1 / span 2;
+    margin-bottom: 12px;
+}
+.layout-split #res-sec-summary {
+    grid-column: 1;
+    grid-row: 2;
+    margin-bottom: 0;
+}
+.layout-split #res-sec-skills {
+    grid-column: 1;
+    grid-row: 3;
+    margin-bottom: 0;
+}
+.layout-split #res-sec-education {
+    grid-column: 1;
+    grid-row: 4;
+    margin-bottom: 0;
+}
+.layout-split #res-sec-experience {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    margin-bottom: 0;
+}
+.layout-split #res-sec-projects {
+    grid-column: 2;
+    grid-row: 4;
+    margin-bottom: 0;
+}
+
+/* Adjust section padding and margin behaviors inside split panels */
+.layout-split .resume-section {
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================================================
+   RESUME TEMPLATE TYPOGRAPHY & SECTIONS
+   ========================================================================== */
+
+/* Font configurations (standard ATS compliant choices) */
+.font-helvetica {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+.font-times {
+    font-family: 'Times New Roman', Times, serif;
+}
+.font-georgia {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+.font-monospace {
+    font-family: 'Courier Prime', Courier, monospace;
+}
+
+/* General layout inside paper */
+.resume-section {
+    margin-bottom: 22px;
+    position: relative;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Hover highlights to indicate items can become physical */
+.preview-container:not(.physics-active) .resume-section:hover {
+    background-color: rgba(99, 102, 241, 0.05);
+    outline: 1.5px dashed rgba(99, 102, 241, 0.35);
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--resume-accent);
+    border-bottom: 2px solid var(--resume-accent);
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+}
+
+/* Header style styling */
+.res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px double var(--resume-accent);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.res-name {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    color: #111827;
+}
+
+.res-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent-color);
+    margin-top: 4px;
+}
+
+.res-header-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 11px;
+    color: #4b5563;
+    text-align: right;
+}
+
+.res-header-contact span i {
+    margin-right: 4px;
+    color: var(--accent-color);
+}
+
+/* Summary styles */
+.res-summary-sec p {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #374151;
+    text-align: justify;
+}
+
+/* Experience & Education list layout */
+.res-timeline, .res-education-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.res-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.res-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.res-item-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.res-item-org {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.res-item-date {
+    font-size: 11px;
+    color: #6b7280;
+    font-style: italic;
+}
+
+.res-item-desc {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #4b5563;
+}
+
+/* Bulleted descriptions */
+.res-item-desc ul {
+    margin-left: 16px;
+    margin-top: 4px;
+}
+
+.res-item-desc li {
+    margin-bottom: 2px;
+}
+
+/* Project cards */
+.res-projects-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Skills container layout */
+.res-skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.res-skill-badge {
+    background: #f3f4f6;
+    color: #1f2937;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid #e5e7eb;
+}
+
+/* ==========================================================================
+   PHYSICS FLOATING MODE LAYER & SIMULATED STYLING
+   ========================================================================== */
+
+/* While simulated: Sections are absolutely positioned on the sandbox card frame */
+.physics-simulating {
+    position: absolute !important;
+    z-index: 1000 !important;
+    margin: 0 !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1.5px solid var(--accent-color);
+    border-radius: 8px;
+    cursor: grab;
+    pointer-events: auto !important; /* Enable mouse clicks and dragging */
+    user-select: none;
+    box-sizing: border-box;
+    transform-origin: center center;
+}
+
+/* Floating neon style adjustments in Dark Mode physics */
+.dark-theme .physics-simulating {
+    background: rgba(18, 15, 41, 0.9);
+    border: 1.5px solid var(--accent-teal);
+    color: #e2e8f0;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.25);
+}
+
+.dark-theme .physics-simulating h2,
+.dark-theme .physics-simulating h3,
+.dark-theme .physics-simulating .section-title,
+.dark-theme .physics-simulating .res-item-title,
+.dark-theme .physics-simulating .res-item-org {
+    color: #ffffff;
+}
+
+.dark-theme .physics-simulating .section-title {
+    color: var(--accent-teal);
+    border-bottom-color: var(--accent-teal);
+}
+
+.dark-theme .physics-simulating .res-item-desc,
+.dark-theme .physics-simulating .res-header-contact,
+.dark-theme .physics-simulating p {
+    color: #cbd5e1;
+}
+
+.dark-theme .physics-simulating .res-skill-badge {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.physics-simulating:active {
+    cursor: grabbing;
+    border-color: var(--accent-teal);
+    transform: scale(1.02);
+}
+
+.physics-simulating.snapping-home {
+    cursor: default;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-glow);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Canvas overlays rendered by Matter.js for debug visualizer (if active) */
+#physics-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   SIDEBAR LOCK OVERLAY
+   ========================================================================== */
+
+.sidebar-locked-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 8, 22, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+    color: white;
+}
+
+.light-theme .sidebar-locked-overlay {
+    background: rgba(243, 244, 246, 0.75);
+    color: #1f2937;
+}
+
+/* ==========================================================================
+   PRINT MEDIA RULES (ATS CRITICAL REQUIREMENT)
+   ========================================================================== */
+
+@media print {
+    /* Hide dashboard app container controls completely */
+    body, html {
+        background: #ffffff !important;
+        color: #000000 !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .starfield,
+    .app-header,
+    .sidebar-editor,
+    .preview-header,
+    .preview-container::before,
+    .no-print,
+    .btn,
+    #physics-canvas {
+        display: none !important;
+    }
+
+    .app-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        height: auto !important;
+        display: block !important;
+    }
+
+    .app-body {
+        display: block !important;
+        height: auto !important;
+    }
+
+    .preview-container {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        height: auto !important;
+        width: 100% !important;
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Print Paper rules */
+    .resume-paper {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        page-break-after: avoid;
+        page-break-before: avoid;
+    }
+
+    /* Highlight lines must print black */
+    .section-title {
+        color: #000000 !important;
+        border-bottom-color: #000000 !important;
+    }
+
+    .res-title {
+        color: #374151 !important;
+    }
+
+    .res-header {
+        border-bottom-color: #000000 !important;
+    }
+
+    .res-skill-badge {
+        background: #ffffff !important;
+        border: 1px solid #9ca3af !important;
+        color: #000000 !important;
+    }
+
+    .resume-section {
+        margin-bottom: 18px !important;
+        page-break-inside: avoid;
+    }
+}

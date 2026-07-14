@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Resume - Physics-Driven Dynamic Resume Workspace</title>
+    <!-- Google Fonts for UI and ATS Resume templates -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Courier+Prime&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Dashboard Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- CSS-Animated Starfield Background for Cosmic Dark Mode -->
+    <div class="starfield" id="starfield"></div>
+
+    <div class="app-container">
+        <!-- Main Application Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="logo-text">
+                    <h1>Quantum Resume</h1>
+                    <span>Dynamic Physics-Driven Workspace</span>
+                </div>
+            </div>
+            
+            <div class="control-actions">
+                <!-- Physics Mode Controllers -->
+                <div class="physics-controls">
+                    <button id="btn-physics" class="btn btn-secondary" title="Detach sections into 2D gravity workspace">
+                        <i class="fa-solid fa-circle-nodes"></i> Anti-Gravity
+                    </button>
+                    <button id="btn-snap" class="btn btn-primary hidden" title="Apply spring attraction forces back to home slots">
+                        <i class="fa-solid fa-magnet"></i> Snap to Layout
+                    </button>
+                </div>
+
+                <!-- Separation boundary -->
+                <div class="divider"></div>
+
+                <!-- Theme and Export Actions -->
+                <div class="system-controls">
+                    <button id="btn-theme" class="btn btn-icon" title="Toggle Theme (Studio Light / Cosmic Dark)">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button id="btn-export" class="btn btn-success" title="Print or Save ATS Optimized PDF">
+                        <i class="fa-solid fa-file-pdf"></i> Export PDF
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body Grid: Sidebar (Forms/JSON) & Preview Canvas -->
+        <main class="app-body">
+            <!-- Sidebar Editor panel -->
+            <aside class="sidebar-editor card">
+                <nav class="sidebar-tabs">
+                    <button class="tab-btn active" data-tab="personal" title="Personal Info"><i class="fa-solid fa-user-tie"></i></button>
+                    <button class="tab-btn" data-tab="education" title="Education"><i class="fa-solid fa-graduation-cap"></i></button>
+                    <button class="tab-btn" data-tab="experience" title="Experience"><i class="fa-solid fa-briefcase"></i></button>
+                    <button class="tab-btn" data-tab="projects" title="Projects"><i class="fa-solid fa-laptop-code"></i></button>
+                    <button class="tab-btn" data-tab="skills" title="Skills"><i class="fa-solid fa-tags"></i></button>
+                    <button class="tab-btn" data-tab="json" title="Raw JSON Editor"><i class="fa-solid fa-code"></i></button>
+                </nav>
+
+                <div class="tab-content-container">
+                    <!-- Tab: Personal Details -->
+                    <div class="tab-content active" id="tab-personal">
+                        <h3>Personal Information</h3>
+                        <div class="form-group">
+                            <label for="input-fullname">Full Name</label>
+                            <input type="text" id="input-fullname" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-title">Professional Title</label>
+                            <input type="text" id="input-title" placeholder="Senior Software Engineer">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-email">Email</label>
+                                <input type="email" id="input-email" placeholder="johndoe@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-phone">Phone</label>
+                                <input type="text" id="input-phone" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-location">Location</label>
+                                <input type="text" id="input-location" placeholder="San Francisco, CA">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-website">Portfolio/GitHub</label>
+                                <input type="text" id="input-website" placeholder="github.com/johndoe">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-summary">Professional Summary</label>
+                            <textarea id="input-summary" rows="4" placeholder="Brief statement about your career goals, key expertise, and technical philosophy..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Education -->
+                    <div class="tab-content" id="tab-education">
+                        <div class="section-header-row">
+                            <h3>Education</h3>
+                            <button id="add-education" class="btn btn-sm btn-outline"><i class="fa-solid fa-plus"></i> Add</button>
+                        </div>
+                        <div id="education-list" class="repeater-list">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tab: Experience -->
+                    <div class="tab-content" id="tab-experience">
+                        <div class="section-header-row">
+                            <h3>Professional Experience</h3>
+                            <button id="add-experience" class="btn btn-sm btn-outline"><i class="fa-solid fa-plus"></i> Add</button>
+                        </div>
+                        <div id="experience-list" class="repeater-list">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tab: Projects -->
+                    <div class="tab-content" id="tab-projects">
+                        <div class="section-header-row">
+                            <h3>Key Projects</h3>
+                            <button id="add-project" class="btn btn-sm btn-outline"><i class="fa-solid fa-plus"></i> Add</button>
+                        </div>
+                        <div id="project-list" class="repeater-list">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tab: Skills -->
+                    <div class="tab-content" id="tab-skills">
+                        <div class="section-header-row">
+                            <h3>Skills & Competencies</h3>
+                            <div class="skill-input-bar">
+                                <input type="text" id="skill-input" placeholder="e.g. JavaScript, Docker, Git">
+                                <button id="add-skill-btn" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                        <div id="skills-badges-container" class="skills-badges">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tab: JSON Editor -->
+                    <div class="tab-content" id="tab-json">
+                        <h3>Raw JSON Workspace</h3>
+                        <p class="tab-instructions">Edit the JSON object below directly. The resume preview and forms will synchronize instantly.</p>
+                        <div class="json-textarea-wrapper">
+                            <textarea id="json-editor-textarea" spellcheck="false" class="code-editor"></textarea>
+                        </div>
+                        <div class="json-actions">
+                            <button id="btn-format-json" class="btn btn-sm btn-secondary"><i class="fa-solid fa-align-left"></i> Format</button>
+                            <button id="btn-apply-json" class="btn btn-sm btn-success"><i class="fa-solid fa-check"></i> Apply Code</button>
+                        </div>
+                        <div id="json-error" class="error-message hidden"></div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Preview Sandbox Workspace -->
+            <section class="preview-container card" id="resume-container-card">
+                <div class="preview-header no-print">
+                    <div class="preview-indicator">
+                        <span class="pulse-dot"></span>
+                        <span>Live Document View</span>
+                    </div>
+                    <div class="template-selector">
+                        <label for="template-layout-select">Layout Style:</label>
+                        <select id="template-layout-select" style="margin-right: 10px;">
+                            <option value="layout-modern" selected>Modern Minimalist</option>
+                            <option value="layout-split">Split Column (Tech)</option>
+                            <option value="layout-executive">Executive (Centered)</option>
+                        </select>
+
+                        <label for="template-font-select">Font Family (ATS):</label>
+                        <select id="template-font-select">
+                            <option value="font-helvetica" selected>Helvetica / Arial (Clean)</option>
+                            <option value="font-times">Times New Roman (Academic)</option>
+                            <option value="font-georgia">Georgia (Elegant Serif)</option>
+                            <option value="font-monospace">Courier Prime (Technical)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- The Actual Paper Resume -->
+                <div class="resume-paper font-helvetica" id="resume-paper">
+                    <!-- Header Section -->
+                    <section class="resume-section res-header" id="res-sec-header">
+                        <div class="res-header-main">
+                            <h2 id="res-fullname" class="res-name">John Doe</h2>
+                            <p id="res-title" class="res-title">Senior Software Engineer</p>
+                        </div>
+                        <div class="res-header-contact" id="res-contact-info">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </section>
+
+                    <!-- Summary Section -->
+                    <section class="resume-section res-summary-sec" id="res-sec-summary">
+                        <h3 class="section-title">Professional Summary</h3>
+                        <p id="res-summary">Loading summary...</p>
+                    </section>
+
+                    <!-- Core Skills Badge Panel -->
+                    <section class="resume-section res-skills-sec" id="res-sec-skills">
+                        <h3 class="section-title">Skills & Tech Stack</h3>
+                        <div id="res-skills-list" class="res-skills-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </section>
+
+                    <!-- Experience Block -->
+                    <section class="resume-section res-experience-sec" id="res-sec-experience">
+                        <h3 class="section-title">Professional Experience</h3>
+                        <div id="res-experience-list" class="res-timeline">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </section>
+
+                    <!-- Projects Block -->
+                    <section class="resume-section res-projects-sec" id="res-sec-projects">
+                        <h3 class="section-title">Key Projects</h3>
+                        <div id="res-projects-list" class="res-projects-grid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </section>
+
+                    <!-- Education Block -->
+                    <section class="resume-section res-education-sec" id="res-sec-education">
+                        <h3 class="section-title">Education</h3>
+                        <div id="res-education-list" class="res-education-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Matter.js Physics Engine Library CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    
+    <!-- Application Logic Scripts -->
+    <script src="app.js"></script>
+    <script src="physics.js"></script>
+</body>
+</html>
