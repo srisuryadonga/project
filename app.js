@@ -516,6 +516,9 @@ function renderResume() {
         });
     }
 
+    // Calculate and update the ATS dynamic score and checklist
+    updateAtsScoreVisuals();
+
     // Signal state update to any listening module (e.g. physics rebuild layout)
     notifyStateUpdate();
 }
@@ -553,5 +556,244 @@ function formatBulletPoints(desc) {
     } else {
         // Fallback plain paragraph breaks
         return lines.map(line => `<p>${escapeHtml(line)}</p>`).join("");
+    }
+}
+
+/* ==========================================================================
+   ATS SCORE EVALUATION MODULE
+   ========================================================================== */
+
+function calculateAtsScore() {
+    let score = 0;
+    const suggestions = [];
+
+    // 1. Contact Details Check (Max 20 pts)
+    let contactPts = 0;
+    const p = resumeData.personal;
+    if (p.fullname && p.fullname.trim() !== "Alexander Mercer" && p.fullname.trim() !== "Add Name" && p.fullname.trim() !== "") {
+        contactPts += 4;
+    } else {
+        suggestions.push({ type: "warning", text: "Add your full name to make the resume professional." });
+    }
+    if (p.title && p.title.trim() !== "Lead Cloud Architect & Full-Stack Engineer" && p.title.trim() !== "Add Professional Title" && p.title.trim() !== "") {
+        contactPts += 4;
+    } else {
+        suggestions.push({ type: "warning", text: "Provide a specific professional job title (e.g., 'Lead Cloud Architect')." });
+    }
+    if (p.email && p.email.includes("@")) {
+        contactPts += 4;
+    } else {
+        suggestions.push({ type: "danger", text: "Add a valid email address so recruiters can contact you." });
+    }
+    if (p.phone && p.phone.trim().length > 5) {
+        contactPts += 4;
+    } else {
+        suggestions.push({ type: "warning", text: "Add a contact phone number." });
+    }
+    if (p.location && p.location.trim().length > 3) {
+        contactPts += 4;
+    } else {
+        suggestions.push({ type: "info", text: "Add your location (City, State/Country)." });
+    }
+    score += contactPts;
+
+    // 2. Summary Check (Max 20 pts)
+    let summaryPts = 0;
+    if (p.summary && p.summary.trim().length > 30) {
+        summaryPts += 10;
+        // Check for action verbs or strong keywords
+        const strongWords = ["lead", "experience", "design", "develop", "architect", "scale", "optimize", "reduce", "increase", "build", "manage", "team", "growth", "successful", "orchestrate", "modernize"];
+        const summaryTextLower = p.summary.toLowerCase();
+        let wordCount = 0;
+        strongWords.forEach(word => {
+            if (summaryTextLower.includes(word)) wordCount++;
+        });
+        const wordBonus = Math.min(10, wordCount * 2);
+        summaryPts += wordBonus;
+        if (wordCount < 3) {
+            suggestions.push({ type: "info", text: "Incorporate stronger keywords (e.g., 'optimize', 'scale', 'lead') in your summary." });
+        }
+    } else {
+        suggestions.push({ type: "danger", text: "Add a professional summary describing your core value." });
+    }
+    score += summaryPts;
+
+    // 3. Work Experience Details (Max 25 pts)
+    let expPts = 0;
+    const exp = resumeData.experience || [];
+    if (exp.length > 0) {
+        expPts += 10; // has experience
+        if (exp.length >= 2) expPts += 5; // multiple positions show growth
+        
+        // Check bullet point verbs
+        let hasActionVerbs = false;
+        const actionVerbs = ["designed", "engineered", "led", "developed", "built", "implemented", "reduced", "optimized", "orchestrated", "refactored", "integrated", "boosted", "created", "managed"];
+        let totalDescLength = 0;
+        exp.forEach(item => {
+            totalDescLength += (item.desc || "").length;
+            const descLower = (item.desc || "").toLowerCase();
+            actionVerbs.forEach(verb => {
+                if (descLower.includes(verb)) hasActionVerbs = true;
+            });
+        });
+
+        if (totalDescLength > 120) {
+            expPts += 5;
+        } else {
+            suggestions.push({ type: "warning", text: "Describe your job responsibilities in more detail." });
+        }
+
+        if (hasActionVerbs) {
+            expPts += 5;
+        } else {
+            suggestions.push({ type: "warning", text: "Start your job bullet points with strong action verbs (e.g., 'Engineered', 'Optimized')." });
+        }
+    } else {
+        suggestions.push({ type: "danger", text: "Add at least one professional work experience entry." });
+    }
+    score += expPts;
+
+    // 4. Projects (Max 15 pts)
+    let projPts = 0;
+    const projs = resumeData.projects || [];
+    if (projs.length > 0) {
+        projPts += 10;
+        if (projs.length >= 2) projPts += 5;
+    } else {
+        suggestions.push({ type: "info", text: "Add key projects to demonstrate hands-on experience." });
+    }
+    score += projPts;
+
+    // 5. Skills (Max 15 pts)
+    let skillPts = 0;
+    const skills = resumeData.skills || [];
+    if (skills.length > 0) {
+        skillPts += Math.min(15, skills.length * 1.5); // 1.5 pts per skill up to 10 skills
+        if (skills.length < 6) {
+            suggestions.push({ type: "info", text: "Add more skills (at least 6-8) to cover ATS keywords." });
+        }
+    } else {
+        suggestions.push({ type: "danger", text: "Add technical or professional skills to your profile." });
+    }
+    score += Math.round(skillPts);
+
+    // 6. Formatting & Clean fonts (Max 5 pts)
+    const fontSelect = document.getElementById("template-font-select");
+    let formatPts = 5;
+    if (fontSelect) {
+        if (fontSelect.value === "font-monospace") {
+            formatPts -= 2;
+            suggestions.push({ type: "warning", text: "Courier / Monospace fonts are clean, but Helvetica/Arial are preferred by ATS scanners." });
+        }
+    }
+    score += formatPts;
+
+    score = Math.max(0, Math.min(100, score));
+
+    return { score, suggestions };
+}
+
+function updateAtsScoreVisuals() {
+    const { score, suggestions } = calculateAtsScore();
+    
+    // Update numerical value
+    const scoreValEl = document.getElementById("ats-score-val");
+    if (scoreValEl) scoreValEl.textContent = score;
+
+    // Update progress ring SVG
+    const progressEl = document.getElementById("ats-progress");
+    if (progressEl) {
+        // Dasharray represents fill. Stroke dasharray total is 100
+        progressEl.setAttribute("stroke-dasharray", `${score}, 100`);
+        
+        // Remove existing class ratings
+        progressEl.classList.remove("ats-score-poor", "ats-score-fair", "ats-score-good", "ats-score-strong");
+        
+        // Add new rating class
+        if (score < 40) progressEl.classList.add("ats-score-poor");
+        else if (score < 70) progressEl.classList.add("ats-score-fair");
+        else if (score < 90) progressEl.classList.add("ats-score-good");
+        else progressEl.classList.add("ats-score-strong");
+    }
+
+    // Update drop-down progress bar
+    const progressBar = document.getElementById("ats-progress-bar");
+    if (progressBar) {
+        progressBar.style.width = `${score}%`;
+        progressBar.classList.remove("ats-progress-poor", "ats-progress-fair", "ats-progress-good", "ats-progress-strong");
+        
+        if (score < 40) progressBar.classList.add("ats-progress-poor");
+        else if (score < 70) progressBar.classList.add("ats-progress-fair");
+        else if (score < 90) progressBar.classList.add("ats-progress-good");
+        else progressBar.classList.add("ats-progress-strong");
+    }
+
+    // Update rating label
+    const ratingEl = document.getElementById("ats-rating");
+    if (ratingEl) {
+        ratingEl.classList.remove("ats-rating-poor", "ats-rating-fair", "ats-rating-good", "ats-rating-strong");
+        if (score < 40) {
+            ratingEl.textContent = "Weak";
+            ratingEl.classList.add("ats-rating-poor");
+        } else if (score < 70) {
+            ratingEl.textContent = "Fair";
+            ratingEl.classList.add("ats-rating-fair");
+        } else if (score < 90) {
+            ratingEl.textContent = "Good";
+            ratingEl.classList.add("ats-rating-good");
+        } else {
+            ratingEl.textContent = "Strong";
+            ratingEl.classList.add("ats-rating-strong");
+        }
+    }
+
+    // Update suggestion bullets inside header dropdown
+    const suggestionsList = document.getElementById("ats-suggestions-list");
+    if (suggestionsList) {
+        suggestionsList.innerHTML = "";
+        
+        if (suggestions.length === 0) {
+            const li = document.createElement("li");
+            li.className = "ats-suggest-success";
+            li.innerHTML = `<i class="fa-solid fa-circle-check"></i> Perfect! Your resume is fully optimized for ATS scanners. Ready to export.`;
+            suggestionsList.appendChild(li);
+        } else {
+            suggestions.forEach(item => {
+                const li = document.createElement("li");
+                li.className = `ats-suggest-${item.type}`;
+                let iconClass = "fa-circle-info";
+                if (item.type === "danger") iconClass = "fa-circle-xmark";
+                else if (item.type === "warning") iconClass = "fa-triangle-exclamation";
+                else if (item.type === "success") iconClass = "fa-circle-check";
+                
+                li.innerHTML = `<i class="fa-solid ${iconClass}"></i> ${escapeHtml(item.text)}`;
+                suggestionsList.appendChild(li);
+            });
+        }
+    }
+
+    // Update suggestions inside sidebar panel tips
+    const sidebarTipsEl = document.getElementById("sidebar-ats-tips");
+    if (sidebarTipsEl) {
+        sidebarTipsEl.innerHTML = "";
+        
+        if (suggestions.length === 0) {
+            const li = document.createElement("li");
+            li.className = "tip-success";
+            li.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>Perfect! Your resume matches all essential ATS requirements.</span>`;
+            sidebarTipsEl.appendChild(li);
+        } else {
+            suggestions.forEach(item => {
+                const li = document.createElement("li");
+                li.className = `tip-${item.type}`;
+                let iconClass = "fa-circle-info";
+                if (item.type === "danger") iconClass = "fa-circle-xmark";
+                else if (item.type === "warning") iconClass = "fa-triangle-exclamation";
+                else if (item.type === "success") iconClass = "fa-circle-check";
+                
+                li.innerHTML = `<i class="fa-solid ${iconClass}"></i> <span>${escapeHtml(item.text)}</span>`;
+                sidebarTipsEl.appendChild(li);
+            });
+        }
     }
 }

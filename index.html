@@ -39,11 +39,37 @@
                     </button>
                 </div>
 
+                <!-- ATS Score Indicator -->
+                <div class="ats-widget" id="ats-widget" title="ATS Readability Score">
+                    <svg class="ats-circle" viewBox="0 0 36 36">
+                        <path class="ats-circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="ats-circle-fill" id="ats-progress" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="ats-score-text"><span id="ats-score-val">0</span>%</div>
+                    
+                    <!-- Suggestions Dropdown -->
+                    <div class="ats-dropdown" id="ats-dropdown">
+                        <div class="ats-dropdown-header">
+                            <h3>ATS Score Analysis</h3>
+                            <div class="ats-rating" id="ats-rating">Good</div>
+                        </div>
+                        <div class="ats-progress-bar-container">
+                            <div class="ats-progress-bar" id="ats-progress-bar"></div>
+                        </div>
+                        <ul class="ats-suggestions" id="ats-suggestions-list">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+
                 <!-- Separation boundary -->
                 <div class="divider"></div>
 
                 <!-- Theme and Export Actions -->
                 <div class="system-controls">
+                    <button id="btn-sound" class="btn btn-icon" title="Toggle Sound FX">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
                     <button id="btn-theme" class="btn btn-icon" title="Toggle Theme (Studio Light / Cosmic Dark)">
                         <i class="fa-solid fa-moon"></i>
                     </button>
@@ -164,6 +190,17 @@
                             <button id="btn-apply-json" class="btn btn-sm btn-success"><i class="fa-solid fa-check"></i> Apply Code</button>
                         </div>
                         <div id="json-error" class="error-message hidden"></div>
+                    </div>
+
+                    <!-- Sidebar ATS Suggestions Panel -->
+                    <div class="sidebar-ats-panel" id="sidebar-ats-panel">
+                        <div class="ats-panel-header">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>ATS Optimization Tips</span>
+                        </div>
+                        <ul class="sidebar-ats-tips" id="sidebar-ats-tips">
+                            <!-- Populated dynamically -->
+                        </ul>
                     </div>
                 </div>
             </aside>
