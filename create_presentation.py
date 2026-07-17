@@ -4,6 +4,7 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
+from pptx.enum.shapes import MSO_SHAPE
 
 def create_deck():
     prs = Presentation()
@@ -18,6 +19,7 @@ def create_deck():
     c_text_muted = RGBColor(156, 163, 175)
     c_accent_indigo = RGBColor(99, 102, 241)
     c_accent_teal = RGBColor(6, 182, 212)
+    c_accent_success = RGBColor(16, 185, 129)
     
     # Slides structure containing conversational speaker scripts
     slides_data = [
@@ -157,39 +159,245 @@ def create_deck():
             p_b.space_after = Pt(14)
             p_b.level = 0
             
-        # Visual Demonstration Card
-        left = Inches(8.5)
-        top = Inches(2.6)
-        width = Inches(4.0)
-        height = Inches(4.0)
-        shape = slide.shapes.add_shape(
-            1,
-            left, top, width, height
-        )
-        shape.fill.solid()
-        shape.fill.fore_color.rgb = RGBColor(14, 11, 35)
-        shape.line.color.rgb = c_accent_indigo
-        shape.line.width = Pt(1.5)
+        # Draw background card for the visual panel
+        v_left = Inches(8.5)
+        v_top = Inches(2.0)
+        v_width = Inches(4.0)
+        v_height = Inches(4.5)
         
-        # Add visual label inside demonstration box
-        tf_shape = shape.text_frame
-        tf_shape.word_wrap = True
-        p_sh = tf_shape.paragraphs[0]
-        p_sh.text = "[ Visual Demonstration Panel ]"
-        p_sh.font.name = "Arial"
-        p_sh.font.size = Pt(14)
-        p_sh.font.bold = True
-        p_sh.font.color.rgb = c_accent_teal
-        p_sh.alignment = PP_ALIGN.CENTER
+        v_card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left, v_top, v_width, v_height)
+        v_card.fill.solid()
+        v_card.fill.fore_color.rgb = RGBColor(15, 12, 38)
+        v_card.line.color.rgb = RGBColor(30, 27, 65)
+        v_card.line.width = Pt(1.5)
         
-        p_sh2 = tf_shape.add_paragraph()
-        p_sh2.text = "\nThis slide represents details from the live resume workspace."
-        p_sh2.font.name = "Arial"
-        p_sh2.font.size = Pt(12)
-        p_sh2.font.color.rgb = c_text_muted
-        p_sh2.alignment = PP_ALIGN.CENTER
-        
-        # Add Speaker Notes directly into slide presentation data
+        # Draw slide-specific vector representations inside the graphic card
+        if s_idx == 0:
+            # Slide 1: Welcome Logo
+            circle = slide.shapes.add_shape(MSO_SHAPE.OVAL, v_left + Inches(1.0), v_top + Inches(1.25), Inches(2.0), Inches(2.0))
+            circle.fill.solid()
+            circle.fill.fore_color.rgb = c_accent_indigo
+            circle.line.color.rgb = c_accent_teal
+            circle.line.width = Pt(2.0)
+            tf = circle.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "Quantum\nResume"
+            p.font.name = "Arial"
+            p.font.size = Pt(20)
+            p.font.bold = True
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+        elif s_idx == 1:
+            # Slide 2: Two Sides
+            box1 = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(0.4), v_top + Inches(1.25), Inches(1.4), Inches(2.0))
+            box1.fill.solid()
+            box1.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            box1.line.color.rgb = c_accent_indigo
+            tf1 = box1.text_frame
+            tf1.word_wrap = True
+            p1 = tf1.paragraphs[0]
+            p1.text = "Builder\nPanel\n\n(Forms)"
+            p1.font.name = "Arial"
+            p1.font.size = Pt(14)
+            p1.font.color.rgb = c_text_main
+            p1.alignment = PP_ALIGN.CENTER
+            
+            box2 = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(2.2), v_top + Inches(1.25), Inches(1.4), Inches(2.0))
+            box2.fill.solid()
+            box2.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            box2.line.color.rgb = c_accent_teal
+            box2.rotation = 10 
+            tf2 = box2.text_frame
+            tf2.word_wrap = True
+            p2 = tf2.paragraphs[0]
+            p2.text = "Physics\nSandbox\n\n(Gravity)"
+            p2.font.name = "Arial"
+            p2.font.size = Pt(14)
+            p2.font.color.rgb = c_text_main
+            p2.alignment = PP_ALIGN.CENTER
+            
+        elif s_idx == 2:
+            # Slide 3: ATS Score Progress Wheel
+            ring = slide.shapes.add_shape(MSO_SHAPE.OVAL, v_left + Inches(1.0), v_top + Inches(0.5), Inches(2.0), Inches(2.0))
+            ring.fill.solid()
+            ring.fill.fore_color.rgb = RGBColor(10, 8, 22)
+            ring.line.color.rgb = c_accent_success
+            ring.line.width = Pt(4.0)
+            tf = ring.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "85%"
+            p.font.name = "Arial"
+            p.font.size = Pt(28)
+            p.font.bold = True
+            p.font.color.rgb = c_accent_success
+            p.alignment = PP_ALIGN.CENTER
+            
+            tip = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(0.4), v_top + Inches(2.8), Inches(3.2), Inches(1.2))
+            tip.fill.solid()
+            tip.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            tip.line.color.rgb = c_accent_teal
+            tf_t = tip.text_frame
+            tf_t.word_wrap = True
+            p_t = tf_t.paragraphs[0]
+            p_t.text = "✓ Contact Info complete (+20)\n✓ Action verbs verified (+15)"
+            p_t.font.name = "Arial"
+            p_t.font.size = Pt(12)
+            p_t.font.color.rgb = c_text_main
+            p_t.alignment = PP_ALIGN.LEFT
+            
+        elif s_idx == 3:
+            # Slide 4: Anti-Gravity floating blocks
+            b1 = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(0.5), v_top + Inches(0.6), Inches(2.2), Inches(0.7))
+            b1.fill.solid()
+            b1.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            b1.line.color.rgb = c_accent_indigo
+            b1.rotation = -8
+            tf = b1.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "Experience Block"
+            p.font.size = Pt(12)
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+            b2 = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(1.5), v_top + Inches(1.8), Inches(2.0), Inches(0.7))
+            b2.fill.solid()
+            b2.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            b2.line.color.rgb = c_accent_teal
+            b2.rotation = 12
+            tf = b2.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "Education Block"
+            p.font.size = Pt(12)
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+            b3 = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(0.4), v_top + Inches(3.0), Inches(1.8), Inches(0.7))
+            b3.fill.solid()
+            b3.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            b3.line.color.rgb = c_accent_indigo
+            b3.rotation = 5
+            tf = b3.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "Skills Block"
+            p.font.size = Pt(12)
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+        elif s_idx == 4:
+            # Slide 5: Colliding bodies & sparks
+            b1 = slide.shapes.add_shape(MSO_SHAPE.OVAL, v_left + Inches(0.6), v_top + Inches(1.2), Inches(1.4), Inches(1.4))
+            b1.fill.solid()
+            b1.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            b1.line.color.rgb = c_accent_indigo
+            tf = b1.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "Block A"
+            p.font.size = Pt(12)
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+            b2 = slide.shapes.add_shape(MSO_SHAPE.OVAL, v_left + Inches(2.0), v_top + Inches(1.2), Inches(1.4), Inches(1.4))
+            b2.fill.solid()
+            b2.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            b2.line.color.rgb = c_accent_teal
+            tf = b2.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "Block B"
+            p.font.size = Pt(12)
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+            spark1 = slide.shapes.add_shape(MSO_SHAPE.OVAL, v_left + Inches(1.9), v_top + Inches(1.0), Inches(0.2), Inches(0.2))
+            spark1.fill.solid()
+            spark1.fill.fore_color.rgb = c_accent_teal
+            spark1.line.fill.background()
+            
+            spark2 = slide.shapes.add_shape(MSO_SHAPE.OVAL, v_left + Inches(1.9), v_top + Inches(2.6), Inches(0.2), Inches(0.2))
+            spark2.fill.solid()
+            spark2.fill.fore_color.rgb = c_accent_teal
+            spark2.line.fill.background()
+            
+        elif s_idx == 5:
+            # Slide 6: Layers model
+            layer1 = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(0.5), v_top + Inches(0.8), Inches(3.0), Inches(0.8))
+            layer1.fill.solid()
+            layer1.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            layer1.line.color.rgb = c_text_muted
+            tf = layer1.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "HTML5 / CSS3 (Visuals)"
+            p.font.size = Pt(12)
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+            layer2 = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(0.5), v_top + Inches(1.8), Inches(3.0), Inches(0.8))
+            layer2.fill.solid()
+            layer2.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            layer2.line.color.rgb = c_accent_indigo
+            tf = layer2.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "Matter.js (Physics Engine)"
+            p.font.size = Pt(12)
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+            layer3 = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(0.5), v_top + Inches(2.8), Inches(3.0), Inches(0.8))
+            layer3.fill.solid()
+            layer3.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            layer3.line.color.rgb = c_accent_teal
+            tf = layer3.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "Web Audio API (Sounds)"
+            p.font.size = Pt(12)
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+        elif s_idx == 7:
+            # Slide 8: Q&A Logo
+            circle = slide.shapes.add_shape(MSO_SHAPE.OVAL, v_left + Inches(1.0), v_top + Inches(1.25), Inches(2.0), Inches(2.0))
+            circle.fill.solid()
+            circle.fill.fore_color.rgb = RGBColor(25, 20, 58)
+            circle.line.color.rgb = c_accent_teal
+            circle.line.width = Pt(3.0)
+            tf = circle.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "Q & A"
+            p.font.name = "Arial"
+            p.font.size = Pt(24)
+            p.font.bold = True
+            p.font.color.rgb = c_accent_teal
+            p.alignment = PP_ALIGN.CENTER
+            
+        else:
+            # Slide 7: Launch demo button
+            btn = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, v_left + Inches(0.5), v_top + Inches(1.5), Inches(3.0), Inches(1.2))
+            btn.fill.solid()
+            btn.fill.fore_color.rgb = c_accent_indigo
+            btn.line.color.rgb = c_accent_teal
+            btn.line.width = Pt(2.0)
+            tf = btn.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = "▶ RUN DEMO"
+            p.font.name = "Arial"
+            p.font.size = Pt(22)
+            p.font.bold = True
+            p.font.color.rgb = c_text_main
+            p.alignment = PP_ALIGN.CENTER
+            
+        # Add Speaker Notes
         notes_slide = slide.notes_slide
         text_frame = notes_slide.notes_text_frame
         text_frame.text = data["notes"]
