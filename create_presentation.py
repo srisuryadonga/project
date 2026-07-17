@@ -396,6 +396,7 @@ def create_deck():
             p.font.bold = True
             p.font.color.rgb = c_text_main
             p.alignment = PP_ALIGN.CENTER
+            btn.click_action.hyperlink.address = 'http://127.0.0.1:8080'
             
         # Add Speaker Notes
         notes_slide = slide.notes_slide
