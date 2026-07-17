@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Resume - Presentation Slideshow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-presentation: linear-gradient(135deg, #07050f 0%, #0e0a24 50%, #030206 100%);
+            --bg-slide: rgba(14, 11, 35, 0.65);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-color: #6366f1;
+            --accent-teal: #06b6d4;
+            --accent-glow: rgba(99, 102, 241, 0.35);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --font-ui: 'Poppins', 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg-presentation);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Starfield background overlay */
+        .starfield {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.35;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 10px, #e2e8f0, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 150px 140px, #818cf8, rgba(0,0,0,0));
+            background-size: 200px 200px;
+        }
+
+        header {
+            height: 60px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 10;
+            background: rgba(7, 5, 15, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 20px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .slide-timer {
+            font-size: 13px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Presentation Container */
+        .presentation-deck {
+            flex: 1;
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 40px;
+            min-height: 0;
+        }
+
+        .slide {
+            width: 100%;
+            max-width: 1100px;
+            height: 100%;
+            background: var(--bg-slide);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px);
+            display: none;
+            grid-template-columns: 1.2fr 0.8fr;
+            overflow: hidden;
+            animation: slideFadeIn 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .slide.active {
+            display: grid;
+        }
+
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Slide Left Content Pane */
+        .slide-left {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 24px;
+            overflow-y: auto;
+        }
+
+        .slide-number-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slide h2 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 50%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .slide-bullets li {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #d1d5db;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .slide-bullets li i {
+            margin-top: 5px;
+            color: var(--accent-teal);
+            font-size: 14px;
+        }
+
+        /* Slide Right Visual Pane */
+        .slide-right {
+            border-left: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Custom graphic visuals */
+        .visual-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .visual-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            box-shadow: 0 0 20px var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            animation: pulseGlow 3s alternate infinite;
+        }
+
+        .visual-split {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .visual-box {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-box i {
+            font-size: 24px;
+            color: var(--accent-teal);
+        }
+
+        .visual-floating-box {
+            position: absolute;
+            border: 1px solid var(--border-color);
+            background: rgba(99, 102, 241, 0.15);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 11px;
+            cursor: grab;
+            animation: floatSlow 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(15px, -15px) rotate(5deg); }
+        }
+
+        .visual-radar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 2px dashed rgba(6, 182, 212, 0.2);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-radar::after {
+            content: '';
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-teal);
+            box-shadow: 0 0 15px var(--accent-teal-glow);
+            position: absolute;
+            animation: radarPulse 2s infinite;
+        }
+
+        @keyframes radarPulse {
+            0% { transform: scale(0.6); opacity: 1; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+
+        @keyframes pulseGlow {
+            0% { filter: drop-shadow(0 0 5px var(--accent-glow)); }
+            100% { filter: drop-shadow(0 0 20px var(--accent-glow)); }
+        }
+
+        /* Speaker Notes Panel */
+        .speaker-notes-panel {
+            background: rgba(7, 5, 18, 0.95);
+            border-top: 1px solid var(--border-color);
+            padding: 14px 40px;
+            max-height: 180px;
+            overflow-y: auto;
+            z-index: 10;
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+        .speaker-notes-panel.active {
+            display: block;
+        }
+
+        .notes-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .speaker-notes-panel p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #d1d5db;
+            font-style: italic;
+        }
+
+        /* Slide Bottom Navigation Controls */
+        footer {
+            height: 60px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 10;
+            background: rgba(7, 5, 15, 0.85);
+        }
+
+        .footer-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-presentation {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-presentation:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent-color), #4f46e5);
+            color: white;
+            border-color: transparent;
+        }
+
+        .btn-presentation:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            background: rgba(255, 255, 255, 0.02) !important;
+            box-shadow: none !important;
+            border-color: var(--border-color) !important;
+        }
+
+        .slide-indicator {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="starfield"></div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Quantum Resume Presentation</span>
+        </div>
+        <div class="slide-timer" id="slide-timer">
+            <i class="fa-regular fa-clock"></i>
+            <span>00:00</span>
+        </div>
+    </header>
+
+    <main class="presentation-deck">
+        <!-- Slide 1 -->
+        <div class="slide active" data-notes="Welcome the audience. Introduce the core idea: resumes haven't changed in decades, but what if they could respond to gravity? Outline how Quantum Resume turns a tedious chore into an interactive, stress-relieving playground that keeps professional standards fully intact.">
+            <div class="slide-left">
+                <span class="slide-number-label">Slide 1 / 7</span>
+                <h2>Reimagining the Resume</h2>
+                <ul class="slide-bullets">
+                    <li><i class="fa-solid fa-circle-nodes"></i> A modern web application transforming static resumes into dynamic workspaces.</li>
+                    <li><i class="fa-solid fa-wand-magic-sparkles"></i> Combines structured form entries with a full 2D simulated physics sandbox.</li>
+                    <li><i class="fa-solid fa-moon"></i> Visual styling designed for both Cosmic Dark and Studio Light modes.</li>
+                </ul>
+            </div>
+            <div class="slide-right">
+                <div class="visual-container">
+                    <div class="visual-circle"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" data-notes="Explain the split view structure of the application. On one side you write your details (utility), on the other side you can launch the physics simulator (play). Highlight that everything compiles and syncs instantly in both directions.">
+            <div class="slide-left">
+                <span class="slide-number-label">Slide 2 / 7</span>
+                <h2>The Two Sides of the App</h2>
+                <ul class="slide-bullets">
+                    <li><i class="fa-solid fa-keyboard"></i> <strong>Form Input Panel</strong>: Easily modify personal profiles, education blocks, work experience, key projects, and skills.</li>
+                    <li><i class="fa-solid fa-microchip"></i> <strong>Dynamic State Synchronization</strong>: Inputs instantly synchronize with the visual paper preview and raw code (JSON).</li>
+                    <li><i class="fa-solid fa-compass"></i> <strong>Interactive Sandbox</strong>: Toggle Anti-Gravity with one button to release columns into a weightless float zone.</li>
+                </ul>
+            </div>
+            <div class="slide-right">
+                <div class="visual-container">
+                    <div class="visual-split">
+                        <div class="visual-box">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <div style="font-size:12px; font-weight:600; margin-top:4px;">Builder Panel</div>
+                        </div>
+                        <div class="visual-box" style="border-color: var(--accent-teal);">
+                            <i class="fa-solid fa-circle-nodes" style="color: var(--accent-teal);"></i>
+                            <div style="font-size:12px; font-weight:600; margin-top:4px;">Physics Sandbox</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" data-notes="Explain the new ATS score calculator. The progress circle glows colors depending on score tier. The inline suggestion box sits at the bottom of the form tab card, updating dynamically to show precisely which tips you need to address to maximize readability.">
+            <div class="slide-left">
+                <span class="slide-number-label">Slide 3 / 7</span>
+                <h2>ATS Score Analyzer</h2>
+                <ul class="slide-bullets">
+                    <li><i class="fa-solid fa-circle-check"></i> <strong>Dynamic Rating Ring</strong>: Circular SVG gauge in the header indicates score quality from 0% to 100%.</li>
+                    <li><i class="fa-solid fa-list-check"></i> <strong>Inline Suggestions Card</strong>: Displays custom optimizer tips directly at the bottom of your editing sidebar forms.</li>
+                    <li><i class="fa-solid fa-bolt"></i> <strong>Real-time Verification</strong>: Checklist dynamically ticks off requirements (contact details, skills count, verb checking) as you write.</li>
+                </ul>
+            </div>
+            <div class="slide-right">
+                <div class="visual-container">
+                    <div class="visual-radar">
+                        <i class="fa-solid fa-magnifying-glass-chart" style="font-size:32px; color: var(--accent-teal); z-index:5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide" data-notes="Describe the physics simulation. Explain that clicking Anti-Gravity detaches columns, applying Matter.js weightlessness rules. Introduce the Black Hole click pull force: clicking on empty space pulls floating blocks towards your cursor.">
+            <div class="slide-left">
+                <span class="slide-number-label">Slide 4 / 7</span>
+                <h2>Anti-Gravity & Cosmic Gravity</h2>
+                <ul class="slide-bullets">
+                    <li><i class="fa-solid fa-cube"></i> <strong>Matter.js Physics Sim</strong>: Resume segments transform into individual rigid boxes with bounciness and friction.</li>
+                    <li><i class="fa-solid fa-hand-pointer"></i> <strong>Interactive Dragging</strong>: Pick up, drag, throw, and slide work columns across the sheet area.</li>
+                    <li><i class="fa-solid fa-circle-radiation"></i> <strong>Black Hole Attraction</strong>: Click and hold empty space to attract all sections toward the mouse, drawing visual warp rings on canvas.</li>
+                </ul>
+            </div>
+            <div class="slide-right">
+                <div class="visual-container" style="background: rgba(0,0,0,0.3); border-radius:10px;">
+                    <div class="visual-floating-box" style="top:20px; left:20px;">Experience Block</div>
+                    <div class="visual-floating-box" style="bottom:40px; right:30px; animation-delay: -2s; background: rgba(6,182,212,0.15)">Education Block</div>
+                    <div class="visual-floating-box" style="top:50%; left:30%; animation-delay: -4s;">Skills Block</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide" data-notes="Discuss the sensory upgrades. Sound pops play on collisions, pitch-shifting with speeds. Canvas spark particles burst on impact. Mute toggle binds volume state in local storage.">
+            <div class="slide-left">
+                <span class="slide-number-label">Slide 5 / 7</span>
+                <h2>Sensory Upgrades: Sparks & Audio</h2>
+                <ul class="slide-bullets">
+                    <li><i class="fa-solid fa-sparkles"></i> <strong>Stardust Particles</strong>: Glowing spark fragments spawn at collision points, drifting and fading dynamically.</li>
+                    <li><i class="fa-solid fa-volume-high"></i> <strong>Web Audio Synthesizer</strong>: Plays retro popping click SFX on collisions. Pitch scales with impact speed.</li>
+                    <li><i class="fa-solid fa-toggle-on"></i> <strong>Sound FX Switch</strong>: Volume mute button in the header records user preferences in Local Storage.</li>
+                </ul>
+            </div>
+            <div class="slide-right">
+                <div class="visual-container">
+                    <div class="visual-box" style="width: 150px; height: 150px; border-radius: 50%; border: 2px dotted var(--accent-teal);">
+                        <i class="fa-solid fa-wave-square" style="font-size:40px; animation: pulseGlow 1.5s infinite alternate;"></i>
+                        <span style="font-size:10px; font-weight:600; text-transform:uppercase; margin-top:8px;">Synthesizer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide" data-notes="Explain the underlying code modules in simple terms. Matter.js handles coordinates and bounds, Web Audio API handles synth waves, and PD spring calculations attract columns smoothly back to layout home positions without wiggling.">
+            <div class="slide-left">
+                <span class="slide-number-label">Slide 6 / 7</span>
+                <h2>Under the Hood</h2>
+                <ul class="slide-bullets">
+                    <li><i class="fa-solid fa-code"></i> <strong>Native Standards</strong>: Built entirely with vanilla HTML5, CSS3, and JavaScript—zero install steps needed.</li>
+                    <li><i class="fa-solid fa-gamepad"></i> <strong>Matter.js</strong>: Handles 2D collision geometry, weightless speed drift, and boundary walls.</li>
+                    <li><i class="fa-solid fa-magnet"></i> <strong>Spring Snap Controller</strong>: Proportional Derivative (PD) feedback equations snap columns home smoothly without wiggling.</li>
+                </ul>
+            </div>
+            <div class="slide-right">
+                <div class="visual-container">
+                    <div style="display:flex; flex-direction:column; gap:10px; font-size:12px; width:100%;">
+                        <div class="visual-box" style="padding: 10px;">HTML5 / CSS3 (Visuals)</div>
+                        <div class="visual-box" style="padding: 10px; border-color: var(--accent-color);">JavaScript / Matter.js (Engine)</div>
+                        <div class="visual-box" style="padding: 10px; border-color: var(--accent-teal);">Web Audio API (Sound waves)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide" data-notes="Wrap up slide. State that it achieves both top-tier ATS compliance and interactive wow-factor. Transition to a live app demo and take questions.">
+            <div class="slide-left">
+                <span class="slide-number-label">Slide 7 / 7</span>
+                <h2>Conclusion & Live Demonstration</h2>
+                <ul class="slide-bullets">
+                    <li><i class="fa-solid fa-award"></i> Gamifies a dry task, keeping users highly engaged.</li>
+                    <li><i class="fa-solid fa-file-pdf"></i> Prints and exports professional, recruiter-ready PDF templates.</li>
+                    <li><i class="fa-solid fa-play"></i> Now, let's open the live application for a demonstration.</li>
+                </ul>
+            </div>
+            <div class="slide-right">
+                <div class="visual-container">
+                    <button class="btn-presentation btn-accent" onclick="window.open('http://127.0.0.1:8080', '_blank')">
+                        <i class="fa-solid fa-circle-play"></i> Launch Live App
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="speaker-notes-panel" id="speaker-notes-panel">
+        <div class="notes-header">
+            <i class="fa-solid fa-comment-dots"></i> Speaker Script Notes
+        </div>
+        <p id="notes-content">Notes loading...</p>
+    </div>
+
+    <footer>
+        <div class="footer-controls">
+            <button class="btn-presentation" id="btn-prev"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+            <button class="btn-presentation" id="btn-next">Next <i class="fa-solid fa-arrow-right"></i></button>
+            <span class="slide-indicator" id="slide-indicator">Slide 1 of 7</span>
+        </div>
+        <div class="footer-actions">
+            <button class="btn-presentation" id="btn-toggle-notes"><i class="fa-solid fa-comment-dots"></i> Toggle Speaker Notes</button>
+        </div>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll(".slide");
+        const btnPrev = document.getElementById("btn-prev");
+        const btnNext = document.getElementById("btn-next");
+        const btnToggleNotes = document.getElementById("btn-toggle-notes");
+        const slideIndicator = document.getElementById("slide-indicator");
+        const notesPanel = document.getElementById("speaker-notes-panel");
+        const notesContent = document.getElementById("notes-content");
+        const timerVal = document.querySelector("#slide-timer span");
+
+        let currentSlide = 0;
+        let showNotes = true; // Enabled by default for easy presentation reading
+
+        // Initialize presentation timer
+        let startTime = Date.now();
+        setInterval(() => {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+            const secs = String(elapsed % 60).padStart(2, '0');
+            timerVal.textContent = `${mins}:${secs}`;
+        }, 1000);
+
+        function updateDeck() {
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle("active", idx === currentSlide);
+            });
+
+            // Update buttons
+            btnPrev.disabled = currentSlide === 0;
+            btnNext.disabled = currentSlide === slides.length - 1;
+
+            // Indicator
+            slideIndicator.textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
+
+            // Update Speaker Notes
+            const activeSlide = slides[currentSlide];
+            const notes = activeSlide.getAttribute("data-notes");
+            notesContent.textContent = notes || "No speaker notes written for this slide.";
+
+            if (showNotes) {
+                notesPanel.classList.add("active");
+            } else {
+                notesPanel.classList.remove("active");
+            }
+        }
+
+        // Event Listeners
+        btnPrev.addEventListener("click", () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateDeck();
+            }
+        });
+
+        btnNext.addEventListener("click", () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateDeck();
+            }
+        });
+
+        btnToggleNotes.addEventListener("click", () => {
+            showNotes = !showNotes;
+            notesPanel.classList.toggle("active", showNotes);
+        });
+
+        // Keyboard arrow controls
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight" || e.key === "Space") {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateDeck();
+                }
+            } else if (e.key === "ArrowLeft") {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateDeck();
+                }
+            }
+        });
+
+        // Load initially
+        updateDeck();
+    </script>
+</body>
+</html>
